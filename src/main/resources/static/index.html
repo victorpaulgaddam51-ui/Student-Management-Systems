@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="wrap topbar-inner">
+        <h1>Student Management System</h1>
+        <span class="tagline">Java Full Stack: Spring Boot, JPA and REST</span>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <!-- Dashboard -->
+    <section class="cards" id="stats">
+        <div class="card"><span class="card-label">Total students</span><strong id="statTotal">0</strong></div>
+        <div class="card"><span class="card-label">Average CGPA</span><strong id="statAverage">0.00</strong></div>
+        <div class="card"><span class="card-label">Departments</span><strong id="statDepartments">0</strong></div>
+        <div class="card"><span class="card-label">Topper</span><strong id="statTopper" class="small">-</strong></div>
+    </section>
+
+    <section class="charts">
+        <div class="panel">
+            <h2>Students by department</h2>
+            <div id="chartDepartments" class="bars"></div>
+        </div>
+        <div class="panel">
+            <h2>Performance</h2>
+            <div id="chartBands" class="bars"></div>
+        </div>
+    </section>
+
+    <!-- Smart query -->
+    <section class="panel">
+        <h2>Ask a question</h2>
+        <div class="query-row">
+            <input type="text" id="queryInput" maxlength="200"
+                   placeholder="e.g. students in CSE above 8, how many in year 2, top 3 students">
+            <button class="btn primary" id="queryBtn">Ask</button>
+        </div>
+        <div class="chips" id="queryExamples">
+            <button class="chip" type="button">students in CSE above 8</button>
+            <button class="chip" type="button">how many students in year 2</button>
+            <button class="chip" type="button">top 3 students</button>
+            <button class="chip" type="button">average cgpa of ECE</button>
+            <button class="chip" type="button">students below 6</button>
+        </div>
+        <div id="queryResult" class="query-result hidden"></div>
+    </section>
+
+    <!-- Student table -->
+    <section class="panel">
+        <div class="toolbar">
+            <h2>Students</h2>
+            <div class="toolbar-actions">
+                <input type="search" id="searchInput" placeholder="Search name, roll no or email">
+                <select id="departmentFilter"><option value="">All departments</option></select>
+                <button class="btn" id="importBtn">Import CSV</button>
+                <input type="file" id="importFile" accept=".csv" class="hidden">
+                <button class="btn primary" id="addBtn">+ Add student</button>
+            </div>
+        </div>
+
+        <div id="importResult" class="import-result hidden"></div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Roll no</th><th>Name</th><th>Email</th><th>Dept</th>
+                    <th>Year</th><th>CGPA</th><th>Phone</th><th class="actions-col">Actions</th>
+                </tr>
+                </thead>
+                <tbody id="studentRows"></tbody>
+            </table>
+        </div>
+        <p id="emptyMessage" class="empty hidden">No students found.</p>
+    </section>
+</main>
+
+<footer class="footer wrap">Student Management System &middot; Spring Boot REST API with HTML, CSS and JavaScript frontend</footer>
+
+<!-- Add / edit form -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+        <h2 id="modalTitle">Add student</h2>
+        <form id="studentForm" novalidate>
+            <input type="hidden" id="studentId">
+            <div class="grid">
+                <label>Roll number
+                    <input type="text" id="rollNo" maxlength="20">
+                    <small class="error" data-error="rollNo"></small>
+                </label>
+                <label>Full name
+                    <input type="text" id="name" maxlength="100">
+                    <small class="error" data-error="name"></small>
+                </label>
+                <label>Email
+                    <input type="email" id="email" maxlength="120">
+                    <small class="error" data-error="email"></small>
+                </label>
+                <label>Department
+                    <input type="text" id="department" maxlength="30" placeholder="e.g. CSE">
+                    <small class="error" data-error="department"></small>
+                </label>
+                <label>Year of study
+                    <select id="yearOfStudy">
+                        <option value="">Select</option>
+                        <option value="1">1</option><option value="2">2</option>
+                        <option value="3">3</option><option value="4">4</option>
+                    </select>
+                    <small class="error" data-error="yearOfStudy"></small>
+                </label>
+                <label>CGPA (0 to 10)
+                    <input type="number" id="cgpa" step="0.01" min="0" max="10">
+                    <small class="error" data-error="cgpa"></small>
+                </label>
+                <label class="full">Phone (optional, 10 digits)
+                    <input type="text" id="phone" maxlength="10" inputmode="numeric">
+                    <small class="error" data-error="phone"></small>
+                </label>
+            </div>
+            <p id="formError" class="error form-error"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn" id="cancelBtn">Cancel</button>
+                <button type="submit" class="btn primary" id="saveBtn">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

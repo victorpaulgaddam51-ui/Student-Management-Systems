@@ -1,0 +1,6 @@
+rollNo,name,email,department,yearOfStudy,cgpa,phone
+CSE105,Nikhil Chowdary,nikhil.chowdary@example.com,CSE,2,8.7,9876500105
+CSE106,Sravani Kota,sravani.kota@example.com,CSE,3,9.1,9876500106
+ECE204,Tarun Prasad,tarun.prasad@example.com,ECE,1,7.2,
+MECH403,"Reddy, Sai Kiran",sai.kiran@example.com,MECH,4,6.5,9876500403
+IT604,Bhavana Rao,bhavana.rao@example.com,IT,2,8.8,9876500604
